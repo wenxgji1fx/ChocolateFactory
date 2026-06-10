@@ -1,0 +1,182 @@
+﻿<Window x:Class="ChocolateFactory.Views.TaskAssignmentWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Назначение задач"
+        Height="800"
+        Width="1250"
+        MinHeight="700"
+        MinWidth="1100"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель -->
+        <Border Style="{DynamicResource Card}" Margin="0,0,0,10">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Left">
+                    <TextBlock Style="{DynamicResource TitleText}"
+                               Text="Назначение задач сотрудникам"/>
+
+                    <TextBlock Style="{DynamicResource SubtitleText}"
+                               Text="Директор назначает задачи сотрудникам, а сотрудники выполняют их в своих кабинетах."/>
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Right"
+                            Orientation="Horizontal">
+                    <Button Content="Обновить"
+                            Width="120"
+                            Click="RefreshButton_Click"/>
+
+                    <Button Content="Закрыть"
+                            Width="120"
+                            Style="{DynamicResource DangerButton}"
+                            Click="CloseButton_Click"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="400"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Форма новой задачи -->
+            <Border Style="{DynamicResource Card}"
+                    Margin="0,0,10,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock FontSize="24"
+                                   FontWeight="Bold"
+                                   Text="Новая задача"
+                                   Margin="0,0,0,12"/>
+
+                        <TextBlock Text="Сотрудник"
+                                   FontWeight="SemiBold"/>
+                        <ComboBox x:Name="EmployeeBox"
+                                  DisplayMemberPath="FullName"
+                                  SelectedValuePath="Id"/>
+
+                        <TextBlock Text="Название задачи"
+                                   FontWeight="SemiBold"/>
+                        <TextBox x:Name="TitleBox"/>
+
+                        <TextBlock Text="Описание задачи"
+                                   FontWeight="SemiBold"/>
+                        <TextBox x:Name="DescriptionBox"
+                                 Height="140"
+                                 TextWrapping="Wrap"
+                                 AcceptsReturn="True"
+                                 VerticalContentAlignment="Top"/>
+
+                        <TextBlock Text="Срок выполнения"
+                                   FontWeight="SemiBold"/>
+                        <DatePicker x:Name="DeadlinePicker"/>
+
+                        <Button Content="Назначить задачу"
+                                Height="45"
+                                FontSize="16"
+                                Style="{DynamicResource SuccessButton}"
+                                Click="AddTaskButton_Click"/>
+
+                        <TextBlock Margin="0,18,0,0"
+                                   TextWrapping="Wrap"
+                                   Foreground="#5A2F22"
+                                   Text="После назначения задача появится в кабинете выбранного сотрудника во вкладке «Мои задачи»."/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Таблица всех задач -->
+            <Border Grid.Column="1"
+                    Style="{DynamicResource Card}"
+                    Margin="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <DataGrid x:Name="TasksGrid"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              SelectionMode="Single">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="№"
+                                                Binding="{Binding Id}"
+                                                Width="70"
+                                                ElementStyle="{DynamicResource CenterCellText}"/>
+
+                            <DataGridTextColumn Header="Сотрудник"
+                                                Binding="{Binding EmployeeName}"
+                                                Width="220"
+                                                ElementStyle="{DynamicResource LeftCellText}"/>
+
+                            <DataGridTextColumn Header="Должность"
+                                                Binding="{Binding PositionTitle}"
+                                                Width="180"
+                                                ElementStyle="{DynamicResource LeftCellText}"/>
+
+                            <DataGridTextColumn Header="Задача"
+                                                Binding="{Binding Title}"
+                                                Width="240"
+                                                ElementStyle="{DynamicResource LeftCellText}"/>
+
+                            <DataGridTextColumn Header="Описание"
+                                                Binding="{Binding Description}"
+                                                Width="*"
+                                                MinWidth="300"
+                                                ElementStyle="{DynamicResource LeftCellText}"/>
+
+                            <DataGridTextColumn Header="Статус"
+                                                Binding="{Binding Status}"
+                                                Width="150"
+                                                ElementStyle="{DynamicResource CenterCellText}"/>
+
+                            <DataGridTextColumn Header="Срок"
+                                                Binding="{Binding DeadlineText}"
+                                                Width="140"
+                                                ElementStyle="{DynamicResource CenterCellText}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Border Grid.Row="1"
+                            Background="#00FFFFFF"
+                            Padding="0,12,0,0">
+                        <StackPanel Orientation="Horizontal"
+                                    HorizontalAlignment="Right">
+
+                            <TextBlock Text="Статус:"
+                                       FontWeight="SemiBold"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,8,0"/>
+
+                            <ComboBox x:Name="StatusBox"
+                                      Width="180">
+                                <ComboBoxItem Content="Назначена"/>
+                                <ComboBoxItem Content="В работе"/>
+                                <ComboBoxItem Content="Выполнена"/>
+                            </ComboBox>
+
+                            <Button Content="Изменить статус"
+                                    Width="160"
+                                    Style="{DynamicResource SuccessButton}"
+                                    Click="ChangeStatusButton_Click"/>
+
+                            <Button Content="Удалить задачу"
+                                    Width="150"
+                                    Style="{DynamicResource DangerButton}"
+                                    Click="DeleteTaskButton_Click"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

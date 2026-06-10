@@ -1,0 +1,260 @@
+﻿<Window x:Class="ChocolateFactory.Views.EmployeeMainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Кабинет сотрудника"
+        Height="850"
+        Width="1350"
+        MinHeight="720"
+        MinWidth="1150"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель -->
+        <Border Style="{DynamicResource Card}" Margin="0,0,0,10">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Left">
+                    <TextBlock Style="{DynamicResource TitleText}"
+                               Text="Кабинет сотрудника"/>
+
+                    <TextBlock x:Name="EmployeeInfoText"
+                               Style="{DynamicResource SubtitleText}"/>
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Right"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right">
+                    <Button Content="Обновить"
+                            Width="120"
+                            Click="RefreshButton_Click"/>
+
+                    <Button Content="Выйти"
+                            Width="120"
+                            Style="{DynamicResource DangerButton}"
+                            Click="LogoutButton_Click"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <TabControl x:Name="MainTabs"
+                    Grid.Row="1">
+
+            <!-- МОИ ЗАДАЧИ -->
+            <TabItem Header="Мои задачи">
+                <Grid Margin="0,10,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Style="{DynamicResource Card}"
+                            Margin="0,0,0,10">
+                        <DataGrid x:Name="TasksGrid"
+                                  AutoGenerateColumns="False"
+                                  IsReadOnly="True"
+                                  CanUserAddRows="False"
+                                  SelectionMode="Single">
+
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="№"
+                                                    Binding="{Binding Id}"
+                                                    Width="70"
+                                                    ElementStyle="{DynamicResource CenterCellText}"/>
+
+                                <DataGridTextColumn Header="Задача"
+                                                    Binding="{Binding Title}"
+                                                    Width="260"
+                                                    ElementStyle="{DynamicResource LeftCellText}"/>
+
+                                <DataGridTextColumn Header="Описание"
+                                                    Binding="{Binding Description}"
+                                                    Width="*"
+                                                    MinWidth="380"
+                                                    ElementStyle="{DynamicResource LeftCellText}"/>
+
+                                <DataGridTextColumn Header="Статус"
+                                                    Binding="{Binding Status}"
+                                                    Width="150"
+                                                    ElementStyle="{DynamicResource CenterCellText}"/>
+
+                                <DataGridTextColumn Header="Срок"
+                                                    Binding="{Binding DeadlineText}"
+                                                    Width="140"
+                                                    ElementStyle="{DynamicResource CenterCellText}"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Border>
+
+                    <Border Grid.Row="1"
+                            Style="{DynamicResource Card}"
+                            Margin="0">
+                        <StackPanel Orientation="Horizontal"
+                                    HorizontalAlignment="Right">
+
+                            <TextBlock Text="Статус задачи:"
+                                       FontWeight="SemiBold"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,8,0"/>
+
+                            <ComboBox x:Name="TaskStatusBox"
+                                      Width="180">
+                                <ComboBoxItem Content="Назначена"/>
+                                <ComboBoxItem Content="В работе"/>
+                                <ComboBoxItem Content="Выполнена"/>
+                            </ComboBox>
+
+                            <Button Content="Сохранить статус"
+                                    Width="170"
+                                    Style="{DynamicResource SuccessButton}"
+                                    Click="SaveTaskStatusButton_Click"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- ЗАКАЗЫ -->
+            <TabItem x:Name="OrdersTab"
+                     Header="Работа с заказами">
+                <Border Style="{DynamicResource Card}"
+                        Margin="0,10,0,0">
+
+                    <DataGrid x:Name="OrdersGrid"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="№"
+                                                Binding="{Binding Id}"
+                                                Width="70"
+                                                ElementStyle="{DynamicResource CenterCellText}"/>
+
+                            <DataGridTextColumn Header="Дата"
+                                                Binding="{Binding RequestDate, StringFormat=dd.MM.yyyy HH:mm}"
+                                                Width="170"
+                                                ElementStyle="{DynamicResource CenterCellText}"/>
+
+                            <DataGridTextColumn Header="Клиент"
+                                                Binding="{Binding ClientName}"
+                                                Width="220"
+                                                ElementStyle="{DynamicResource LeftCellText}"/>
+
+                            <DataGridTextColumn Header="Магазин"
+                                                Binding="{Binding StoreName}"
+                                                Width="200"
+                                                ElementStyle="{DynamicResource LeftCellText}"/>
+
+                            <DataGridTextColumn Header="Состав заказа"
+                                                Binding="{Binding Items}"
+                                                Width="*"
+                                                MinWidth="420"
+                                                ElementStyle="{DynamicResource LeftCellText}"/>
+
+                            <DataGridTextColumn Header="Статус"
+                                                Binding="{Binding Status}"
+                                                Width="160"
+                                                ElementStyle="{DynamicResource CenterCellText}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+            </TabItem>
+
+            <!-- СКЛАД -->
+            <TabItem x:Name="StockTab"
+                     Header="Склад и остатки">
+                <Border Style="{DynamicResource Card}"
+                        Margin="0,10,0,0">
+
+                    <DataGrid x:Name="StockGrid"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Товар"
+                                                Binding="{Binding ProductName}"
+                                                Width="260"
+                                                ElementStyle="{DynamicResource LeftCellText}"/>
+
+                            <DataGridTextColumn Header="Вид шоколада"
+                                                Binding="{Binding VarietyName}"
+                                                Width="180"
+                                                ElementStyle="{DynamicResource LeftCellText}"/>
+
+                            <DataGridTextColumn Header="Тип"
+                                                Binding="{Binding TypeName}"
+                                                Width="170"
+                                                ElementStyle="{DynamicResource LeftCellText}"/>
+
+                            <DataGridTextColumn Header="Цена"
+                                                Binding="{Binding PriceText}"
+                                                Width="120"
+                                                ElementStyle="{DynamicResource CenterCellText}"/>
+
+                            <DataGridTextColumn Header="Остаток"
+                                                Binding="{Binding StockQuantity}"
+                                                Width="120"
+                                                ElementStyle="{DynamicResource CenterCellText}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+            </TabItem>
+
+            <!-- ПРОИЗВОДСТВО -->
+            <TabItem x:Name="ProductionTab"
+                     Header="Производство">
+                <Border Style="{DynamicResource Card}"
+                        Margin="0,10,0,0">
+
+                    <DataGrid x:Name="ProductionGrid"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Продукт"
+                                                Binding="{Binding ProductName}"
+                                                Width="260"
+                                                ElementStyle="{DynamicResource LeftCellText}"/>
+
+                            <DataGridTextColumn Header="Вид"
+                                                Binding="{Binding VarietyName}"
+                                                Width="170"
+                                                ElementStyle="{DynamicResource LeftCellText}"/>
+
+                            <DataGridTextColumn Header="Тип"
+                                                Binding="{Binding TypeName}"
+                                                Width="170"
+                                                ElementStyle="{DynamicResource LeftCellText}"/>
+
+                            <DataGridTextColumn Header="Вес, г"
+                                                Binding="{Binding WeightGrams}"
+                                                Width="100"
+                                                ElementStyle="{DynamicResource CenterCellText}"/>
+
+                            <DataGridTextColumn Header="Срок годности"
+                                                Binding="{Binding ShelfLifeDays}"
+                                                Width="140"
+                                                ElementStyle="{DynamicResource CenterCellText}"/>
+
+                            <DataGridTextColumn Header="Упаковка"
+                                                Binding="{Binding PackageType}"
+                                                Width="220"
+                                                ElementStyle="{DynamicResource LeftCellText}"/>
+
+                            <DataGridTextColumn Header="Остаток"
+                                                Binding="{Binding StockQuantity}"
+                                                Width="120"
+                                                ElementStyle="{DynamicResource CenterCellText}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Window>

@@ -1,0 +1,500 @@
+﻿<Window x:Class="ChocolateFactory.Views.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Шоколадная фабрика — администратор"
+        Height="760"
+        Width="1200"
+        MinHeight="680"
+        MinWidth="1050"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5E6D3">
+
+    <DockPanel Margin="18">
+
+        <!-- Верхняя панель -->
+        <Border DockPanel.Dock="Top"
+                Background="#3A1E14"
+                CornerRadius="18"
+                Padding="20"
+                Margin="0,0,0,16">
+
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Left">
+                    <TextBlock Text="Панель администратора"
+                               Foreground="White"
+                               FontSize="28"
+                               FontWeight="Bold"/>
+
+                    <TextBlock Text="Управление заказами, товарами, сотрудниками и задачами"
+                               Foreground="#E8C7A6"
+                               FontSize="15"
+                               Margin="0,6,0,0"/>
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Right"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right">
+
+                    <Button Content="Обновить"
+                            Width="120"
+                            Height="38"
+                            Margin="0,0,10,0"
+                            Background="#F5E6D3"
+                            Foreground="#3A1E14"
+                            BorderBrush="#D2B48C"
+                            BorderThickness="1"
+                            FontWeight="SemiBold"
+                            Cursor="Hand"
+                            Click="RefreshButton_Click"/>
+
+                    <Button Content="Задачи"
+                            Width="120"
+                            Height="38"
+                            Margin="0,0,10,0"
+                            Background="#F5E6D3"
+                            Foreground="#3A1E14"
+                            BorderBrush="#D2B48C"
+                            BorderThickness="1"
+                            FontWeight="SemiBold"
+                            Cursor="Hand"
+                            Click="TasksButton_Click"/>
+
+                    <Button Content="Выйти"
+                            Width="120"
+                            Height="38"
+                            Background="#9B2C2C"
+                            Foreground="White"
+                            BorderThickness="0"
+                            FontWeight="SemiBold"
+                            Cursor="Hand"
+                            Click="LogoutButton_Click"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Основное содержимое -->
+        <TabControl Background="Transparent"
+                    BorderThickness="0">
+
+            <!-- Заказы -->
+            <TabItem Header="Заказы">
+                <Grid Margin="0,14,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0"
+                            Background="White"
+                            CornerRadius="18"
+                            Padding="16"
+                            BorderBrush="#D2B48C"
+                            BorderThickness="1">
+
+                        <DataGrid ItemsSource="{Binding Orders}"
+                                  SelectedItem="{Binding SelectedOrder, Mode=TwoWay}"
+                                  AutoGenerateColumns="True"
+                                  CanUserAddRows="False"
+                                  IsReadOnly="True"
+                                  SelectionMode="Single"
+                                  HeadersVisibility="Column"
+                                  GridLinesVisibility="All"
+                                  RowHeight="34"
+                                  FontSize="13"
+                                  Background="White"
+                                  BorderBrush="#D2B48C"
+                                  BorderThickness="1"/>
+                    </Border>
+
+                    <Border Grid.Row="1"
+                            Background="White"
+                            CornerRadius="18"
+                            Padding="16"
+                            Margin="0,14,0,0"
+                            BorderBrush="#D2B48C"
+                            BorderThickness="1">
+
+                        <StackPanel Orientation="Horizontal"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center">
+
+                            <TextBlock Text="Статус заказа:"
+                                       VerticalAlignment="Center"
+                                       FontSize="15"
+                                       FontWeight="SemiBold"
+                                       Foreground="#3A1E14"
+                                       Margin="0,0,10,0"/>
+
+                            <ComboBox Width="180"
+                                      Height="36"
+                                      SelectedValue="{Binding SelectedStatus, Mode=TwoWay}"
+                                      SelectedValuePath="Content"
+                                      Background="#FFF9F2"
+                                      BorderBrush="#C9A27C"
+                                      Margin="0,0,12,0">
+                                <ComboBoxItem Content="Новый"/>
+                                <ComboBoxItem Content="В работе"/>
+                                <ComboBoxItem Content="Готов"/>
+                                <ComboBoxItem Content="Доставлен"/>
+                                <ComboBoxItem Content="Отменен"/>
+                            </ComboBox>
+
+                            <Button Content="Изменить статус"
+                                    Width="150"
+                                    Height="36"
+                                    Background="#5A2E1B"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    FontWeight="SemiBold"
+                                    Cursor="Hand"
+                                    Margin="0,0,10,0"
+                                    Click="ChangeStatusButton_Click"/>
+
+                            <Button Content="Удалить заказ"
+                                    Width="140"
+                                    Height="36"
+                                    Background="#9B2C2C"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    FontWeight="SemiBold"
+                                    Cursor="Hand"
+                                    Click="DeleteOrderButton_Click"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- Товары -->
+            <TabItem Header="Товары">
+                <Grid Margin="0,14,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="390"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0"
+                            Background="White"
+                            CornerRadius="18"
+                            Padding="16"
+                            BorderBrush="#D2B48C"
+                            BorderThickness="1"
+                            Margin="0,0,14,0">
+
+                        <DataGrid ItemsSource="{Binding Products}"
+                                  SelectedItem="{Binding SelectedProduct, Mode=TwoWay}"
+                                  AutoGenerateColumns="True"
+                                  CanUserAddRows="False"
+                                  IsReadOnly="True"
+                                  SelectionMode="Single"
+                                  HeadersVisibility="Column"
+                                  GridLinesVisibility="All"
+                                  RowHeight="34"
+                                  FontSize="13"
+                                  Background="White"
+                                  BorderBrush="#D2B48C"
+                                  BorderThickness="1"/>
+                    </Border>
+
+                    <Border Grid.Column="1"
+                            Background="White"
+                            CornerRadius="18"
+                            Padding="18"
+                            BorderBrush="#D2B48C"
+                            BorderThickness="1">
+
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+                                <TextBlock Text="Карточка товара"
+                                           FontSize="22"
+                                           FontWeight="Bold"
+                                           Foreground="#3A1E14"
+                                           Margin="0,0,0,16"/>
+
+                                <TextBlock Text="Название" FontWeight="SemiBold" Foreground="#3A1E14"/>
+                                <TextBox Text="{Binding SelectedProduct.ProductName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                         Height="34"
+                                         Padding="8,0"
+                                         VerticalContentAlignment="Center"
+                                         Background="#FFF9F2"
+                                         BorderBrush="#C9A27C"
+                                         Margin="0,4,0,10"/>
+
+                                <TextBlock Text="Вес, грамм" FontWeight="SemiBold" Foreground="#3A1E14"/>
+                                <TextBox Text="{Binding SelectedProduct.WeightGrams, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                         Height="34"
+                                         Padding="8,0"
+                                         VerticalContentAlignment="Center"
+                                         Background="#FFF9F2"
+                                         BorderBrush="#C9A27C"
+                                         Margin="0,4,0,10"/>
+
+                                <TextBlock Text="Срок годности, дней" FontWeight="SemiBold" Foreground="#3A1E14"/>
+                                <TextBox Text="{Binding SelectedProduct.ShelfLifeDays, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                         Height="34"
+                                         Padding="8,0"
+                                         VerticalContentAlignment="Center"
+                                         Background="#FFF9F2"
+                                         BorderBrush="#C9A27C"
+                                         Margin="0,4,0,10"/>
+
+                                <TextBlock Text="Тип упаковки" FontWeight="SemiBold" Foreground="#3A1E14"/>
+                                <TextBox Text="{Binding SelectedProduct.PackageType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                         Height="34"
+                                         Padding="8,0"
+                                         VerticalContentAlignment="Center"
+                                         Background="#FFF9F2"
+                                         BorderBrush="#C9A27C"
+                                         Margin="0,4,0,10"/>
+
+                                <TextBlock Text="Цена" FontWeight="SemiBold" Foreground="#3A1E14"/>
+                                <TextBox Text="{Binding SelectedProduct.Price, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                         Height="34"
+                                         Padding="8,0"
+                                         VerticalContentAlignment="Center"
+                                         Background="#FFF9F2"
+                                         BorderBrush="#C9A27C"
+                                         Margin="0,4,0,10"/>
+
+                                <TextBlock Text="Количество на складе" FontWeight="SemiBold" Foreground="#3A1E14"/>
+                                <TextBox Text="{Binding SelectedProduct.StockQuantity, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                         Height="34"
+                                         Padding="8,0"
+                                         VerticalContentAlignment="Center"
+                                         Background="#FFF9F2"
+                                         BorderBrush="#C9A27C"
+                                         Margin="0,4,0,10"/>
+
+                                <TextBlock Text="Партия" FontWeight="SemiBold" Foreground="#3A1E14"/>
+                                <ComboBox ItemsSource="{Binding Batches}"
+                                          SelectedValue="{Binding SelectedProduct.BatchId, Mode=TwoWay}"
+                                          SelectedValuePath="Id"
+                                          DisplayMemberPath="Name"
+                                          Height="34"
+                                          Background="#FFF9F2"
+                                          BorderBrush="#C9A27C"
+                                          Margin="0,4,0,10"/>
+
+                                <TextBlock Text="Сорт шоколада" FontWeight="SemiBold" Foreground="#3A1E14"/>
+                                <ComboBox ItemsSource="{Binding Varieties}"
+                                          SelectedValue="{Binding SelectedProduct.VarietyChocolateId, Mode=TwoWay}"
+                                          SelectedValuePath="Id"
+                                          DisplayMemberPath="Name"
+                                          Height="34"
+                                          Background="#FFF9F2"
+                                          BorderBrush="#C9A27C"
+                                          Margin="0,4,0,10"/>
+
+                                <TextBlock Text="Ингредиенты" FontWeight="SemiBold" Foreground="#3A1E14"/>
+                                <ComboBox ItemsSource="{Binding Ingredients}"
+                                          SelectedValue="{Binding SelectedProduct.AdditionalIngredientsId, Mode=TwoWay}"
+                                          SelectedValuePath="Id"
+                                          DisplayMemberPath="Name"
+                                          Height="34"
+                                          Background="#FFF9F2"
+                                          BorderBrush="#C9A27C"
+                                          Margin="0,4,0,10"/>
+
+                                <TextBlock Text="Тип товара" FontWeight="SemiBold" Foreground="#3A1E14"/>
+                                <ComboBox ItemsSource="{Binding ProductTypes}"
+                                          SelectedValue="{Binding SelectedProduct.TypeProductId, Mode=TwoWay}"
+                                          SelectedValuePath="Id"
+                                          DisplayMemberPath="Name"
+                                          Height="34"
+                                          Background="#FFF9F2"
+                                          BorderBrush="#C9A27C"
+                                          Margin="0,4,0,18"/>
+
+                                <WrapPanel>
+                                    <Button Content="Новый"
+                                            Width="95"
+                                            Height="36"
+                                            Background="#F5E6D3"
+                                            Foreground="#5A2E1B"
+                                            BorderBrush="#C9A27C"
+                                            FontWeight="SemiBold"
+                                            Margin="0,0,8,8"
+                                            Click="NewProductButton_Click"/>
+
+                                    <Button Content="Добавить"
+                                            Width="105"
+                                            Height="36"
+                                            Background="#5A2E1B"
+                                            Foreground="White"
+                                            BorderThickness="0"
+                                            FontWeight="SemiBold"
+                                            Margin="0,0,8,8"
+                                            Click="AddProductButton_Click"/>
+
+                                    <Button Content="Изменить"
+                                            Width="105"
+                                            Height="36"
+                                            Background="#5A2E1B"
+                                            Foreground="White"
+                                            BorderThickness="0"
+                                            FontWeight="SemiBold"
+                                            Margin="0,0,8,8"
+                                            Click="UpdateProductButton_Click"/>
+
+                                    <Button Content="Удалить"
+                                            Width="105"
+                                            Height="36"
+                                            Background="#9B2C2C"
+                                            Foreground="White"
+                                            BorderThickness="0"
+                                            FontWeight="SemiBold"
+                                            Margin="0,0,8,8"
+                                            Click="DeleteProductButton_Click"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- Сотрудники -->
+            <TabItem Header="Сотрудники">
+                <Grid Margin="0,14,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="390"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0"
+                            Background="White"
+                            CornerRadius="18"
+                            Padding="16"
+                            BorderBrush="#D2B48C"
+                            BorderThickness="1"
+                            Margin="0,0,14,0">
+
+                        <DataGrid ItemsSource="{Binding Employees}"
+                                  SelectedItem="{Binding SelectedEmployee, Mode=TwoWay}"
+                                  AutoGenerateColumns="True"
+                                  CanUserAddRows="False"
+                                  IsReadOnly="True"
+                                  SelectionMode="Single"
+                                  HeadersVisibility="Column"
+                                  GridLinesVisibility="All"
+                                  RowHeight="34"
+                                  FontSize="13"
+                                  Background="White"
+                                  BorderBrush="#D2B48C"
+                                  BorderThickness="1"/>
+                    </Border>
+
+                    <Border Grid.Column="1"
+                            Background="White"
+                            CornerRadius="18"
+                            Padding="18"
+                            BorderBrush="#D2B48C"
+                            BorderThickness="1">
+
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+                                <TextBlock Text="Карточка сотрудника"
+                                           FontSize="22"
+                                           FontWeight="Bold"
+                                           Foreground="#3A1E14"
+                                           Margin="0,0,0,16"/>
+
+                                <TextBlock Text="ФИО" FontWeight="SemiBold" Foreground="#3A1E14"/>
+                                <TextBox Text="{Binding SelectedEmployee.FullName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                         Height="34"
+                                         Padding="8,0"
+                                         VerticalContentAlignment="Center"
+                                         Background="#FFF9F2"
+                                         BorderBrush="#C9A27C"
+                                         Margin="0,4,0,10"/>
+
+                                <TextBlock Text="Телефон" FontWeight="SemiBold" Foreground="#3A1E14"/>
+                                <TextBox Text="{Binding SelectedEmployee.Phone, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                         Height="34"
+                                         Padding="8,0"
+                                         VerticalContentAlignment="Center"
+                                         Background="#FFF9F2"
+                                         BorderBrush="#C9A27C"
+                                         Margin="0,4,0,10"/>
+
+                                <TextBlock Text="Email" FontWeight="SemiBold" Foreground="#3A1E14"/>
+                                <TextBox Text="{Binding SelectedEmployee.Email, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                         Height="34"
+                                         Padding="8,0"
+                                         VerticalContentAlignment="Center"
+                                         Background="#FFF9F2"
+                                         BorderBrush="#C9A27C"
+                                         Margin="0,4,0,10"/>
+
+                                <TextBlock Text="Дата рождения" FontWeight="SemiBold" Foreground="#3A1E14"/>
+                                <DatePicker SelectedDate="{Binding SelectedEmployee.BirthDate, Mode=TwoWay}"
+                                            Height="34"
+                                            Background="#FFF9F2"
+                                            BorderBrush="#C9A27C"
+                                            Margin="0,4,0,10"/>
+
+                                <TextBlock Text="Дата приема" FontWeight="SemiBold" Foreground="#3A1E14"/>
+                                <DatePicker SelectedDate="{Binding SelectedEmployee.HireDate, Mode=TwoWay}"
+                                            Height="34"
+                                            Background="#FFF9F2"
+                                            BorderBrush="#C9A27C"
+                                            Margin="0,4,0,10"/>
+
+                                <TextBlock Text="Должность" FontWeight="SemiBold" Foreground="#3A1E14"/>
+                                <ComboBox ItemsSource="{Binding Positions}"
+                                          SelectedValue="{Binding SelectedEmployee.PositionId, Mode=TwoWay}"
+                                          SelectedValuePath="Id"
+                                          DisplayMemberPath="Name"
+                                          Height="34"
+                                          Background="#FFF9F2"
+                                          BorderBrush="#C9A27C"
+                                          Margin="0,4,0,18"/>
+
+                                <WrapPanel>
+                                    <Button Content="Новый"
+                                            Width="95"
+                                            Height="36"
+                                            Background="#F5E6D3"
+                                            Foreground="#5A2E1B"
+                                            BorderBrush="#C9A27C"
+                                            FontWeight="SemiBold"
+                                            Margin="0,0,8,8"
+                                            Click="NewEmployeeButton_Click"/>
+
+                                    <Button Content="Добавить"
+                                            Width="105"
+                                            Height="36"
+                                            Background="#5A2E1B"
+                                            Foreground="White"
+                                            BorderThickness="0"
+                                            FontWeight="SemiBold"
+                                            Margin="0,0,8,8"
+                                            Click="AddEmployeeButton_Click"/>
+
+                                    <Button Content="Изменить"
+                                            Width="105"
+                                            Height="36"
+                                            Background="#5A2E1B"
+                                            Foreground="White"
+                                            BorderThickness="0"
+                                            FontWeight="SemiBold"
+                                            Margin="0,0,8,8"
+                                            Click="UpdateEmployeeButton_Click"/>
+
+                                    <Button Content="Удалить"
+                                            Width="105"
+                                            Height="36"
+                                            Background="#9B2C2C"
+                                            Foreground="White"
+                                            BorderThickness="0"
+                                            FontWeight="SemiBold"
+                                            Margin="0,0,8,8"
+                                            Click="DeleteEmployeeButton_Click"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+    </DockPanel>
+</Window>

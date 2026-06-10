@@ -1,0 +1,43 @@
+﻿<Window x:Class="ChocolateFactory.Views.RegisterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Регистрация"
+        Height="580"
+        Width="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <Grid Margin="22">
+        <Border Style="{DynamicResource Card}">
+            <StackPanel>
+                <TextBlock Style="{DynamicResource TitleText}" Text="Регистрация"/>
+                <TextBlock Style="{DynamicResource SubtitleText}" Text="Создание учетной записи клиента."/>
+
+                <TextBlock Text="ФИО" FontWeight="SemiBold"/>
+                <TextBox Text="{Binding FullName, UpdateSourceTrigger=PropertyChanged}"/>
+
+                <TextBlock Text="Телефон" FontWeight="SemiBold"/>
+                <TextBox Text="{Binding Phone, UpdateSourceTrigger=PropertyChanged}"/>
+
+                <TextBlock Text="Email" FontWeight="SemiBold"/>
+                <TextBox Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}"/>
+
+                <TextBlock Text="Адрес" FontWeight="SemiBold"/>
+                <TextBox Text="{Binding Address, UpdateSourceTrigger=PropertyChanged}"/>
+
+                <TextBlock Text="Пароль" FontWeight="SemiBold"/>
+                <PasswordBox x:Name="PasswordBox"/>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Зарегистрироваться"
+                            Style="{DynamicResource SuccessButton}"
+                            Click="RegisterButton_Click"/>
+
+                    <Button Content="Отмена"
+                            Style="{DynamicResource DangerButton}"
+                            Click="CancelButton_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
